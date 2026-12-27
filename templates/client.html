@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Клиент: {{ client.name }}</h2>
+<p class="subtitle">История визитов и статистика</p>
+
+<div class="client-stats">
+  <div class="stat">
+    <div class="label">Телефон</div>
+    <div class="value">{{ client.phone }}</div>
+  </div>
+  <div class="stat">
+    <div class="label">Всего потрачено</div>
+    <div class="value">{{ total }} ₽</div>
+  </div>
+  <div class="stat">
+    <div class="label">Визитов</div>
+    <div class="value">{{ visits|length }}</div>
+  </div>
+</div>
+
+<h3>История визитов</h3>
+<table>
+  <thead>
+    <tr><th>Дата</th><th>Услуга</th><th>Мастер</th><th>Статус</th></tr>
+  </thead>
+  <tbody>
+  {% for v in visits %}
+    <tr>
+      <td>{{ v.start_time[:16].replace('T',' ') }}</td>
+      <td>{{ v.service_name }} — {{ v.price }} ₽</td>
+      <td>{{ v.master_name }}</td>
+      <td><span class="status status-{{ v.status }}">{{ v.status }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-page">
+  <h2>Вход в систему</h2>
+  <p class="subtitle">Личный кабинет клиента и панель администратора</p>
+  <div class="card">
+    <form method="post" action="/login">
+      <input name="phone" placeholder="Телефон" required>
+      <input name="password" type="password" placeholder="Пароль" required>
+      <button>Войти</button>
+    </form>
+    <p>Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+  </div>
+</div>
+{% endblock %}

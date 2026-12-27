@@ -1,0 +1,297 @@
+:root {
+  --bg: #f6f4f2;
+  --card: #ffffff;
+  --text: #221a18;
+  --muted: #8b7f7a;
+  --accent: #c2185b;
+  --accent-dark: #9c1248;
+  --accent-soft: #fce4ec;
+  --border: #ece3df;
+  --success: #2e9e6b;
+  --danger: #c0453f;
+  --radius: 16px;
+  --shadow-sm: 0 1px 3px rgba(34, 26, 24, .06);
+  --shadow: 0 4px 20px rgba(34, 26, 24, .08);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Шапка ---------- */
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 40px;
+  height: 64px;
+  background: linear-gradient(135deg, #2b1a20 0%, #4a2333 100%);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,0,0,.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: .3px;
+  margin-right: auto;
+  color: #fff;
+}
+
+header .brand::before {
+  content: "✦";
+  color: #f48fb1;
+  font-size: 22px;
+}
+
+header a {
+  text-decoration: none;
+  color: rgba(255,255,255,.85);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background .15s, color .15s;
+}
+
+header a:hover {
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+
+header a.logout {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  margin-left: 8px;
+}
+header a.logout:hover { background: rgba(255,255,255,.18); }
+
+/* ---------- Контейнер ---------- */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  animation: fadeUp .35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -.3px;
+}
+
+h2 + p, .subtitle {
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 15px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 32px 0 14px;
+}
+
+/* ---------- Карточки ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  max-width: 480px;
+}
+
+.card.wide { max-width: none; }
+
+/* ---------- Формы ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 0 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 15px;
+  font-family: inherit;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(194, 24, 91, .1);
+}
+
+input::placeholder { color: #b8aaa4; }
+
+button {
+  padding: 12px 22px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background .15s, transform .1s, box-shadow .15s;
+  box-shadow: 0 4px 12px rgba(194, 24, 91, .25);
+}
+
+button:hover { background: var(--accent-dark); }
+button:active { transform: translateY(1px); }
+
+button.secondary {
+  background: #ece3df;
+  color: var(--text);
+  box-shadow: none;
+}
+button.secondary:hover { background: #ded2cc; }
+
+button.danger { background: var(--danger); box-shadow: 0 4px 12px rgba(192,69,63,.25); }
+button.danger:hover { background: #a03a35; }
+
+button.small {
+  padding: 7px 13px;
+  font-size: 13px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* ---------- Таблицы ---------- */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 14px;
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  background: #faf6f4;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fdfaf8; }
+
+tbody td a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+tbody td a:hover { text-decoration: underline; }
+
+/* ---------- Статусы-пилюли ---------- */
+.status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+.status-booked   { background: #e3f0fb; color: #2a5f9e; }
+.status-done     { background: #e0f4ea; color: var(--success); }
+.status-cancelled{ background: #fde4e3; color: var(--danger); }
+.status-no_show  { background: #f1ebe8; color: var(--muted); }
+
+/* ---------- Кнопки действий в таблице ---------- */
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.actions form { display: inline; margin: 0; }
+
+/* ---------- Страница входа/регистрации ---------- */
+.auth-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-page h2 { text-align: center; margin-bottom: 6px; }
+.auth-page .subtitle { text-align: center; margin-bottom: 24px; }
+.auth-page p { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
+.auth-page p a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.auth-page p a:hover { text-decoration: underline; }
+
+/* ---------- Карточка клиента ---------- */
+.client-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--accent);
+}
+
+.stat .label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.stat .value { font-size: 22px; font-weight: 700; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 640px) {
+  header { padding: 0 16px; height: 56px; }
+  header .brand { font-size: 16px; }
+  header a { padding: 6px 10px; font-size: 13px; }
+  main { padding: 24px 14px 60px; }
+  h2 { font-size: 22px; }
+  .card { padding: 22px; }
+  th, td { padding: 10px 12px; font-size: 13px; }
+}

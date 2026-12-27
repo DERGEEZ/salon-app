@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-page">
+  <h2>Регистрация</h2>
+  <p class="subtitle">Создайте аккаунт, чтобы записываться онлайн</p>
+  <div class="card">
+    <form method="post" action="/register">
+      <input name="name" placeholder="Имя" required>
+      <input name="phone" placeholder="Телефон" required>
+      <input name="password" type="password" placeholder="Пароль" required>
+      <button>Создать аккаунт</button>
+    </form>
+    <p>Уже есть аккаунт? <a href="/login">Войти</a></p>
+  </div>
+</div>
+{% endblock %}

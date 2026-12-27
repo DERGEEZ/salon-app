@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Онлайн-запись</h2>
+<p class="subtitle">Выберите услугу, мастера и удобное время</p>
+<div class="card">
+  <form id="booking-form" method="post" action="/booking">
+    <select name="service_id" id="service" required>
+      <option value="">-- Услуга --</option>
+      {% for s in services %}
+        <option value="{{ s.id }}" data-dur="{{ s.duration_min }}">
+          {{ s.name }} — {{ s.price }} ₽ ({{ s.duration_min }} мин)
+        </option>
+      {% endfor %}
+    </select>
+    <select name="master_id" id="master" required>
+      <option value="">-- Мастер --</option>
+      {% for m in masters %}
+        <option value="{{ m.id }}">{{ m.name }} ({{ m.specialization }})</option>
+      {% endfor %}
+    </select>
+    <input type="date" id="date" required>
+    <select name="start_time" id="slots" required>
+      <option value="">-- Выберите время --</option>
+    </select>
+    <button>Записаться</button>
+  </form>
+</div>
+
+<script id="ms-map-data" type="application/json">{{ ms_map | tojson }}</script>
+<script>
+const service = document.getElementById('service');
+const master = document.getElementById('master');
+const date = document.getElementById('date');
+const slots = document.getElementById('slots');
+
+const msMap = JSON.parse(document.getElementById('ms-map-data').textContent);
+const allMasterOptions = Array.from(master.options);
+
+function filterMasters() {
+  const sid = service.value;
+  master.value = "";
+  slots.innerHTML = '<option value="">-- Выберите время --</option>';
+  master.innerHTML = '<option value="">-- Мастер --</option>';
+  allMasterOptions.forEach(opt => {
+    if (!opt.value) return;
+    const mid = parseInt(opt.value);
+    if (!sid || (msMap[mid] && msMap[mid].includes(parseInt(sid)))) {
+      master.appendChild(opt.cloneNode(true));
+    }
+  });
+}
+
+async function loadSlots() {
+  if (!service.value || !master.value || !date.value) return;
+  const r = await fetch(`/api/slots?master_id=${master.value}&service_id=${service.value}&date=${date.value}`);
+  if (!r.ok) {
+    slots.innerHTML = '<option value="">-- Нет свободного времени --</option>';
+    return;
+  }
+  const data = await r.json();
+  slots.innerHTML = '<option value="">-- Выберите время --</option>';
+  data.slots.forEach(s => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = s.slice(11, 16);
+    slots.appendChild(o);
+  });
+}
+
+service.onchange = () => { filterMasters(); loadSlots(); };
+master.onchange = loadSlots;
+date.onchange = loadSlots;
+</script>
+{% endblock %}
